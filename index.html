@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SwiftCart — premium shopping</title>
+  <!-- Tailwind + DaisyUI (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.10/dist/full.min.css" rel="stylesheet" type="text/css" />
+  <style>
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .animate-spin { animation: spin 1s linear infinite; }
+  </style>
+</head>
+<body class="bg-gray-950 text-gray-100 antialiased flex flex-col min-h-screen">
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="sticky top-0 z-50 flex items-center justify-between px-4 sm:px-6 lg:px-8 h-16 md:h-20 bg-gray-900/95 backdrop-blur-md border-b border-gray-800">
+    <a href="#" id="logo-home" class="flex items-center gap-2.5 font-bold text-xl md:text-2xl tracking-tight">
+      <div class="w-9 h-9 md:w-10 md:h-10 bg-yellow-400 rounded-lg grid place-items-center text-gray-900 font-black text-xl">⚡</div>
+      Swift<span class="text-yellow-400">Cart</span>
+    </a>
+    <ul class="hidden md:flex items-center gap-6 lg:gap-8">
+      <li><a href="#" id="nav-home" class="nav-link active font-medium text-yellow-400">Home</a></li>
+      <li><a href="#" id="nav-products" class="nav-link text-gray-300 hover:text-white">Products</a></li>
+      <li><a href="#" id="nav-about" class="nav-link text-gray-300 hover:text-white">About</a></li>
+      <li><a href="#" id="nav-contact" class="nav-link text-gray-300 hover:text-white">Contact</a></li>
+    </ul>
+    <!-- cart button with count -->
+    <a href="#" id="cart-button" class="relative flex items-center gap-2 px-4 py-2 rounded-full bg-yellow-400/15 text-yellow-400 hover:bg-yellow-400/25 transition-colors">
+      🛒 <span class="font-medium hidden sm:inline">Cart</span>
+      <span id="cart-count" class="absolute -top-1.5 -right-1.5 w-5 h-5 bg-yellow-400 text-black text-xs font-bold rounded-full grid place-items-center border-2 border-gray-900">0</span>
+    </a>
+  </nav>
+  
+  <!-- ========== DYNAMIC CONTENT SECTIONS ========== -->
+  
+  <!-- HOME SECTION (visible by default) -->
+  <div id="home-section">
+    <!-- HERO / BANNER -->
+    <section class="relative min-h-[85vh] md:min-h-[90vh] flex items-center bg-gray-900">
+      <div class="absolute inset-0">
+        <img src="/Assets/banner-image.png" alt="shopping lifestyle" class="w-full h-full object-cover brightness-75 contrast-[1.08] saturate-[1.15]" />
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-950/70 via-gray-900/40 to-transparent"></div>
+      </div>
+      <div class="relative container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight mb-6 md:mb-10 text-white drop-shadow-xl">
+            Best Collection<br class="sm:hidden" /> For You
+          </h1>
+          <p class="text-lg sm:text-xl md:text-2xl text-gray-200/90 mb-8 md:mb-12 max-w-3xl leading-relaxed">
+            Discover the latest trends in fashion, electronics, and more.<br class="hidden sm:inline" />
+            Shop with confidence and style at <span class="text-yellow-400 font-semibold">SwiftCart</span>.
+          </p>
+          <a href="#" id="shop-now-btn" class="inline-flex items-center px-8 py-4 text-base md:text-lg font-semibold bg-yellow-500 hover:bg-yellow-400 text-gray-900 rounded-xl shadow-lg shadow-yellow-900/30 transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5">Shop Now →</a>
+        </div>
+      </div>
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center text-white/60 animate-bounce">
+        <span class="text-xs md:text-sm font-medium tracking-widest uppercase">Scroll</span>
+        <div class="text-2xl mt-1">⬇️</div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="py-16 md:py-24 lg:py-32 bg-gray-900">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14 md:mb-16">
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4 tracking-tight">Why Choose Us</h2>
+          <p class="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto">We deliver the best shopping experience with premium services and care.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+          <div class="group bg-gray-800/50 border border-gray-700 rounded-2xl p-7 md:p-8 text-center hover:border-yellow-500/60 transition-all">
+            <div class="mx-auto mb-6 w-16 h-16 flex items-center justify-center rounded-full bg-yellow-500/15 text-yellow-400 text-2xl">⚡</div>
+            <h3 class="text-xl font-semibold mb-3">Fast Delivery</h3>
+            <p class="text-gray-400 text-sm md:text-base">Orders delivered quickly & reliably.</p>
+          </div>
+          <div class="group bg-gray-800/50 border border-gray-700 rounded-2xl p-7 md:p-8 text-center hover:border-yellow-500/60 transition-all">
+            <div class="mx-auto mb-6 w-16 h-16 flex items-center justify-center rounded-full bg-yellow-500/15 text-yellow-400 text-2xl">💬</div>
+            <h3 class="text-xl font-semibold mb-3">24/7 Support</h3>
+            <p class="text-gray-400 text-sm md:text-base">Round‑the‑clock assistance.</p>
+          </div>
+          <div class="group bg-gray-800/50 border border-gray-700 rounded-2xl p-7 md:p-8 text-center hover:border-yellow-500/60 transition-all">
+            <div class="mx-auto mb-6 w-16 h-16 flex items-center justify-center rounded-full bg-yellow-500/15 text-yellow-400 text-2xl">🔒</div>
+            <h3 class="text-xl font-semibold mb-3">Secure Payment</h3>
+            <p class="text-gray-400 text-sm md:text-base">Encrypted & trusted methods.</p>
+          </div>
+          <div class="group bg-gray-800/50 border border-gray-700 rounded-2xl p-7 md:p-8 text-center hover:border-yellow-500/60 transition-all">
+            <div class="mx-auto mb-6 w-16 h-16 flex items-center justify-center rounded-full bg-yellow-500/15 text-yellow-400 text-2xl">↩️</div>
+            <h3 class="text-xl font-semibold mb-3">Easy Returns</h3>
+            <p class="text-gray-400 text-sm md:text-base">30‑day returns, no questions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRENDING NOW -->
+    <section class="py-16 bg-gray-900 border-t border-gray-800">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl font-bold mb-10 text-center">🔥 Trending Now</h2>
+        <div id="trending-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- PRODUCTS SECTION (hidden by default) -->
+  <div id="products-section" class="hidden">
+    <section class="py-16 md:py-24 bg-gray-900">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <h2 class="text-3xl font-bold mb-3">Our Products</h2>
+          <p class="text-gray-400">Filter by category or browse all items.</p>
+        </div>
+        <div id="categories" class="flex flex-wrap items-center gap-3 mb-8"></div>
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 min-h-[300px] relative"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABOUT SECTION (hidden by default) -->
+  <div id="about-section" class="hidden">
+    <section class="py-16 md:py-24 bg-gray-900 min-h-[60vh]">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6">About SwiftCart</h2>
+          <div class="w-24 h-1 bg-yellow-500 mx-auto mb-8"></div>
+          <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+            Founded in 2025, SwiftCart has quickly become one of the most trusted online shopping destinations. 
+            We believe in providing quality products at affordable prices, with exceptional customer service.
+          </p>
+          <p class="text-lg text-gray-300 mb-8 leading-relaxed">
+            Our mission is to make online shopping easy, secure, and enjoyable for everyone. 
+            From fashion to electronics, we curate the best products from around the world.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
+            <div class="bg-gray-800/50 p-6 rounded-xl">
+              <div class="text-4xl mb-3">🌍</div>
+              <h3 class="text-xl font-semibold mb-2">Global Reach</h3>
+              <p class="text-gray-400">Shipping to over 50 countries worldwide</p>
+            </div>
+            <div class="bg-gray-800/50 p-6 rounded-xl">
+              <div class="text-4xl mb-3">👥</div>
+              <h3 class="text-xl font-semibold mb-2">10K+ Customers</h3>
+              <p class="text-gray-400">Trusted by thousands of happy shoppers</p>
+            </div>
+            <div class="bg-gray-800/50 p-6 rounded-xl">
+              <div class="text-4xl mb-3">⭐</div>
+              <h3 class="text-xl font-semibold mb-2">4.8 Rating</h3>
+              <p class="text-gray-400">Average customer satisfaction score</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CONTACT SECTION (hidden by default) -->
+  <div id="contact-section" class="hidden">
+    <section class="py-16 md:py-24 bg-gray-900 min-h-[60vh]">
+      <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-center">Get In Touch</h2>
+          <div class="w-24 h-1 bg-yellow-500 mx-auto mb-12"></div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-gray-800/50 p-6 rounded-xl text-center">
+              <div class="text-3xl mb-3">📍</div>
+              <h3 class="text-xl font-semibold mb-2">Visit Us</h3>
+              <p class="text-gray-400">123 Swift Street<br>Sylhet, Bangladesh</p>
+            </div>
+            <div class="bg-gray-800/50 p-6 rounded-xl text-center">
+              <div class="text-3xl mb-3">📞</div>
+              <h3 class="text-xl font-semibold mb-2">Call Us</h3>
+              <p class="text-gray-400">+880 1234-567890<br>Mon-Fri, 9am-6pm</p>
+            </div>
+            <div class="bg-gray-800/50 p-6 rounded-xl text-center">
+              <div class="text-3xl mb-3">✉️</div>
+              <h3 class="text-xl font-semibold mb-2">Email Us</h3>
+              <p class="text-gray-400">support@swiftcart.com<br>info@swiftcart.com</p>
+            </div>
+            <div class="bg-gray-800/50 p-6 rounded-xl text-center">
+              <div class="text-3xl mb-3">💬</div>
+              <h3 class="text-xl font-semibold mb-2">Live Chat</h3>
+              <p class="text-gray-400">Available 24/7<br>Instant support</p>
+            </div>
+          </div>
+          
+          <!-- Contact Form -->
+          <form id="contact-form" class="bg-gray-800/30 p-8 rounded-2xl border border-gray-700">
+            <h3 class="text-2xl font-semibold mb-6">Send us a message</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+              <input type="text" placeholder="Your Name" class="px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:border-yellow-500" required>
+              <input type="email" placeholder="Your Email" class="px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:border-yellow-500" required>
+            </div>
+            <input type="text" placeholder="Subject" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg mb-4 focus:outline-none focus:border-yellow-500" required>
+            <textarea rows="5" placeholder="Your Message" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg mb-4 focus:outline-none focus:border-yellow-500" required></textarea>
+            <button type="submit" class="px-8 py-3 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold rounded-lg transition-colors">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========== FOOTER (always visible) ========== -->
+  <footer class="bg-gray-950 border-t border-gray-800">
+    <div class="container mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-12">
+        <div>
+          <h3 class="text-2xl md:text-3xl font-bold text-white mb-5">SwiftCart</h3>
+          <p class="text-gray-400 mb-6 leading-relaxed">Your one-stop shop for fashion, lifestyle & electronics.</p>
+          <div class="flex gap-5 text-2xl">
+            <a href="#" class="text-gray-400 hover:text-yellow-400"></a>
+            <a href="#" class="text-gray-400 hover:text-yellow-400"></a>
+            <a href="#" class="text-gray-400 hover:text-yellow-400"></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-6">Quick Links</h4>
+          <ul class="space-y-3 text-gray-400">
+            <li><a href="#" id="footer-home" class="hover:text-yellow-400">Home</a></li>
+            <li><a href="#" id="footer-products" class="hover:text-yellow-400">Products</a></li>
+            <li><a href="#" id="footer-about" class="hover:text-yellow-400">About</a></li>
+            <li><a href="#" id="footer-contact" class="hover:text-yellow-400">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-6">Support</h4>
+          <ul class="space-y-3 text-gray-400">
+            <li><a href="#" class="hover:text-yellow-400">FAQ</a></li>
+            <li><a href="#" class="hover:text-yellow-400">Shipping</a></li>
+            <li><a href="#" class="hover:text-yellow-400">Returns</a></li>
+            <li><a href="#" class="hover:text-yellow-400">Privacy Policy</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-6">Newsletter</h4>
+          <p class="text-gray-400 mb-5">Get weekly updates, deals & exclusive offers.</p>
+          <form id="newsletter-form" class="flex flex-col gap-3">
+            <input type="email" placeholder="Your email address" class="px-5 py-3 bg-gray-800 border border-gray-700 rounded-xl focus:outline-none focus:border-yellow-500 text-white placeholder-gray-500" required />
+            <button type="submit" class="py-3 bg-yellow-500 hover:bg-yellow-400 text-gray-900 font-semibold rounded-xl transition-colors">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="mt-16 pt-10 border-t border-gray-800 text-center text-sm text-gray-500 md:flex md:justify-between">
+        <p>© 2025 SwiftCart, Inc. All rights reserved.</p>
+        <p class="mt-4 md:mt-0">Dhaka · premium e‑commerce</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- modal -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/60 p-4">
+    <div class="relative bg-gray-900 rounded-xl max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto">
+      <button id="close-modal" aria-label="Close" class="absolute top-3 right-3 text-gray-400 hover:text-white text-2xl">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
